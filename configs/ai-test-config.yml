@@ -1,0 +1,47 @@
+# QE-Copilot — Global Configuration
+# The AI agent reads AGENT.md first, then reads this file.
+
+framework:
+  name: "SauceDemo Test Suite"
+  version: "1.0.1"
+  spec: "AGENT.md"
+
+execution:
+  mode: mcp
+  browser: msedge
+  headless: false
+  maximize: true
+  timeout_seconds: 30
+  page_load_timeout_seconds: 15
+  retry_failed: 1
+  slow_mo_ms: 0
+
+environment:
+  target: qa
+  config: configs/qa.yml
+
+suite:
+  name: smoke
+  file: suites/smoke.yml
+
+artifacts:
+  base_path: runs/
+  screenshots: true
+  videos: false
+  traces: false
+  network: false
+  screenshot_on_action_boundary: true
+  screenshot_on_failure: true
+
+mcp:
+  snapshot_before_action: true
+  snapshot_after_action: false
+  tool_timeout_seconds: 10
+
+reporting:
+  formats:
+    - json
+    - html
+  output_path: reports/
+  copy_to_latest: true
+  history_retention_runs: 50

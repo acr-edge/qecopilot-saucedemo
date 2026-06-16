@@ -1,0 +1,5 @@
+.env
+runs/*
+!runs/.gitkeep
+reports/latest/*
+!reports/latest/.gitkeep

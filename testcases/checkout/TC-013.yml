@@ -1,0 +1,35 @@
+test_case:
+  id: TC-013
+  title: "User can complete full checkout flow"
+  feature: "Checkout"
+  priority: high
+  persona: standard_user
+  tags: [smoke, regression, checkout]
+  test_data:
+    user: users.standard_user
+    product: products.backpack
+    checkout_info: checkout.checkout_info
+  preconditions:
+    - "The standard user can log in successfully"
+  steps:
+    - Login
+    - Add Product to Cart
+    - Proceed to Checkout
+    - Fill Checkout Info
+    - Complete Checkout
+  step_params:
+    "Login":
+      username: "${testdata.users.standard_user.username}"
+      password: "${testdata.users.standard_user.password}"
+    "Add Product to Cart":
+      product_name: "${testdata.products.backpack.name}"
+    "Fill Checkout Info":
+      first_name: "${testdata.checkout.checkout_info.first_name}"
+      last_name: "${testdata.checkout.checkout_info.last_name}"
+      postal_code: "${testdata.checkout.checkout_info.postal_code}"
+  expected:
+    - "Checkout step 2 overview shows 'Sauce Labs Backpack' with price $29.99"
+    - "Item total, tax, and order total are displayed on the overview page"
+    - "Order confirmation page is displayed at URL /checkout-complete.html"
+    - "'Thank you for your order!' message is visible"
+    - "'Back Home' button is visible on the confirmation page"

@@ -1,0 +1,18 @@
+{
+  "app": "SauceDemo",
+  "base_url": "https://www.saucedemo.com",
+  "api_base": null,
+  "architecture": {
+    "type": "Static demo storefront SPA",
+    "notes": [
+      "The public test flow is exercised entirely through UI interactions.",
+      "There is no documented business API surface required for these tests."
+    ]
+  },
+  "authentication": {
+    "mode": "UI login only",
+    "login_page": "https://www.saucedemo.com/",
+    "credentials_source": "testdata/users.yml + .env"
+  },
+  "endpoints": []
+}

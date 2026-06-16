@@ -1,0 +1,26 @@
+# SauceDemo Users — Test Data
+# Referenced as ${testdata.users.<key>.<field>}
+
+standard_user:
+  username: "${env.STANDARD_USER}"
+  password: "${env.STANDARD_PASSWORD}"
+  role: standard_user
+  expected_landing_url: "/inventory.html"
+
+locked_out_user:
+  username: "${env.LOCKED_OUT_USER}"
+  password: "${env.LOCKED_OUT_PASSWORD}"
+  role: locked_out_user
+  expected_error: "Epic sadface: Sorry, this user has been locked out."
+
+problem_user:
+  username: "${env.PROBLEM_USER}"
+  password: "${env.PROBLEM_PASSWORD}"
+  role: problem_user
+  expected_landing_url: "/inventory.html"
+
+invalid_user:
+  username: "${env.INVALID_USER}"
+  password: "${env.INVALID_PASSWORD}"
+  role: invalid_user
+  expected_error: "Epic sadface: Username and password do not match any user in this service"
