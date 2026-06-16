@@ -1,0 +1,21 @@
+test_case:
+  id: TC-017
+  title: "Login with empty credentials shows username required error"
+  feature: "Authentication"
+  priority: medium
+  persona: anonymous
+  tags: [regression, auth]
+  test_data: {}
+  preconditions:
+    - "SauceDemo is reachable at https://www.saucedemo.com"
+    - "The user is currently logged out"
+  steps:
+    - Login
+  step_params:
+    "Login":
+      username: ""
+      password: ""
+  expected:
+    - "Error message 'Epic sadface: Username is required' is displayed"
+    - "User remains on the login page (URL is NOT /inventory.html)"
+    - "Error icon is visible alongside the error message"

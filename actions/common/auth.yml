@@ -1,0 +1,69 @@
+# SauceDemo Authentication Actions
+
+actions:
+  - action_id: login
+    name: "Login"
+    description: "Authenticate a SauceDemo user from the login page"
+    parameters:
+      - name: username
+        required: true
+        description: "SauceDemo username"
+      - name: password
+        required: true
+        description: "SauceDemo password"
+    steps:
+      - description: "Navigate to the SauceDemo login page"
+        tool: browser_navigate
+        params:
+          url: "${env.BASE_URL}"
+      - description: "Snapshot the login page to confirm Username, Password, and Login controls are visible"
+        tool: browser_snapshot
+      - description: "Type the supplied username into the username field"
+        tool: browser_type
+        params:
+          element: "Username input field on the SauceDemo login page"
+          target: "#user-name"
+          text: "${params.username}"
+      - description: "Type the supplied password into the password field"
+        tool: browser_type
+        params:
+          element: "Password input field on the SauceDemo login page"
+          target: "#password"
+          text: "${params.password}"
+      - description: "Click the Login button"
+        tool: browser_click
+        params:
+          element: "Login button"
+          target: "#login-button"
+      - description: "Capture the post-login result"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "Either the inventory page loads or an inline login error is shown"
+        tool: browser_snapshot
+        check: "Successful login shows URL /inventory.html with the Products heading. Failed login keeps the user on the login page and displays an error banner."
+
+  - action_id: logout
+    name: "Logout"
+    description: "Log out from SauceDemo using the sidebar menu"
+    warning: "Open the sidebar and click Logout only; do not click About because it leaves the app."
+    steps:
+      - description: "Snapshot the inventory header so the hamburger menu can be located"
+        tool: browser_snapshot
+      - description: "Open the sidebar hamburger menu"
+        tool: browser_click
+        params:
+          element: "Open Menu button in the top-left corner"
+          target: "#react-burger-menu-btn"
+      - description: "Snapshot the sidebar to confirm All Items, About, Logout, and Reset App State are visible"
+        tool: browser_snapshot
+      - description: "Click the Logout link inside the sidebar"
+        tool: browser_click
+        params:
+          element: "Logout link in the SauceDemo sidebar"
+          target: "#logout_sidebar_link"
+      - description: "Capture the logged-out state"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The login page is visible again"
+        tool: browser_snapshot
+        check: "The URL is the SauceDemo login page and the Username field, Password field, and Login button are visible."

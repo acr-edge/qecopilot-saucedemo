@@ -1,0 +1,10 @@
+suite:
+  name: smoke
+  description: "Critical happy-path, invalid-login, and locked-user smoke coverage for SauceDemo"
+  on_failure: continue
+  tests:
+    - TC-001
+    - TC-002
+    - TC-016
+    - TC-009
+    - TC-013

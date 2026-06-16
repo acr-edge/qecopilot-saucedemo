@@ -1,0 +1,11 @@
+suite:
+  name: auth
+  description: "Authentication-focused coverage for SauceDemo"
+  on_failure: continue
+  tests:
+    - TC-001
+    - TC-002
+    - TC-003
+    - TC-016
+    - TC-017
+    - TC-020

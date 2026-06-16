@@ -1,0 +1,63 @@
+# SauceDemo Cart Actions
+
+actions:
+  - action_id: view_cart
+    name: "View Cart"
+    description: "Open the SauceDemo cart page from the header cart icon"
+    steps:
+      - description: "Snapshot the current page to locate the cart icon"
+        tool: browser_snapshot
+      - description: "Click the shopping cart icon in the top-right header"
+        tool: browser_click
+        params:
+          element: "Shopping cart icon in the top-right header"
+          target: ".shopping_cart_link"
+      - description: "Capture the Your Cart page"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The cart page is displayed"
+        tool: browser_snapshot
+        check: "URL is /cart.html, the heading reads 'Your Cart', and Continue Shopping and Checkout buttons are visible."
+
+  - action_id: proceed_to_checkout
+    name: "Proceed to Checkout"
+    description: "Open the cart and start checkout"
+    steps:
+      - description: "Snapshot the current page before moving to checkout"
+        tool: browser_snapshot
+      - description: "Click the shopping cart icon to open the cart page"
+        tool: browser_click
+        params:
+          element: "Shopping cart icon in the top-right header"
+          target: ".shopping_cart_link"
+      - description: "Snapshot the cart page before starting checkout"
+        tool: browser_snapshot
+      - description: "Click the Checkout button"
+        tool: browser_click
+        params:
+          element: "Checkout button on the Your Cart page"
+          target: "[data-test='checkout']"
+      - description: "Capture checkout step one"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "Checkout step one is displayed"
+        tool: browser_snapshot
+        check: "URL is /checkout-step-one.html and the Checkout: Your Information heading is visible."
+
+  - action_id: continue_shopping
+    name: "Continue Shopping"
+    description: "Return from the cart page to the inventory page"
+    steps:
+      - description: "Snapshot the cart page before leaving it"
+        tool: browser_snapshot
+      - description: "Click the Continue Shopping button"
+        tool: browser_click
+        params:
+          element: "Continue Shopping button on the cart page"
+          target: "[data-test='continue-shopping']"
+      - description: "Capture the returned inventory page"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The inventory page is visible again"
+        tool: browser_snapshot
+        check: "URL is /inventory.html and the Products heading is visible again."

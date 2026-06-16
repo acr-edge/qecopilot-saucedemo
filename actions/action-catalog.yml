@@ -1,0 +1,43 @@
+# Action Catalog — Auto-generated. DO NOT edit manually.
+# Regenerated: 2026-06-15T07:34:06.464Z
+categories:
+  cart:
+    file: actions/cart/cart.yml
+    actions:
+      - id: view_cart
+        name: View Cart
+      - id: proceed_to_checkout
+        name: Proceed to Checkout
+      - id: continue_shopping
+        name: Continue Shopping
+  checkout:
+    file: actions/checkout/checkout.yml
+    actions:
+      - id: fill_checkout_info
+        name: Fill Checkout Info
+      - id: complete_checkout
+        name: Complete Checkout
+      - id: cancel_checkout
+        name: Cancel Checkout
+  common:
+    file: actions/common/auth.yml
+    actions:
+      - id: login
+        name: Login
+      - id: logout
+        name: Logout
+  inventory:
+    file: actions/inventory/inventory.yml
+    actions:
+      - id: view_inventory
+        name: View Inventory
+      - id: sort_products
+        name: Sort Products
+      - id: add_product_to_cart
+        name: Add Product to Cart
+      - id: add_product_to_cart_from_detail
+        name: Add Product to Cart from Detail
+      - id: remove_product_from_cart
+        name: Remove Product from Cart
+      - id: open_product_detail
+        name: Open Product Detail

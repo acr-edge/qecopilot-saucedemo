@@ -1,0 +1,11 @@
+# SauceDemo Sort Options
+# Referenced as ${testdata.sort_options.<key>.<field>}
+
+name_az:
+  label: "Name (A to Z)"
+name_za:
+  label: "Name (Z to A)"
+price_low_high:
+  label: "Price (low to high)"
+price_high_low:
+  label: "Price (high to low)"

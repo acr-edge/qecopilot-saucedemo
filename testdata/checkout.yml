@@ -1,0 +1,17 @@
+# SauceDemo Checkout Data
+# Referenced as ${testdata.checkout.<key>.<field>}
+
+checkout_info:
+  first_name: "Test"
+  last_name: "User"
+  postal_code: "12345"
+
+empty_checkout_info:
+  first_name: ""
+  last_name: ""
+  postal_code: ""
+
+missing_postal_info:
+  first_name: "Test"
+  last_name: "User"
+  postal_code: ""

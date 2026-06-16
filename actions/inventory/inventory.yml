@@ -1,0 +1,134 @@
+# SauceDemo Inventory Actions
+
+actions:
+  - action_id: view_inventory
+    name: "View Inventory"
+    description: "Confirm the inventory page is visible with the full SauceDemo product grid"
+    steps:
+      - description: "Snapshot the inventory page"
+        tool: browser_snapshot
+      - description: "Capture a screenshot of the product grid"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The inventory grid is present"
+        tool: browser_snapshot
+        check: "URL is /inventory.html, the Products heading is visible, the product grid contains 6 products, and the sort dropdown and cart icon are present."
+
+  - action_id: sort_products
+    name: "Sort Products"
+    description: "Change the inventory sort order using the SauceDemo dropdown"
+    parameters:
+      - name: sort_option
+        required: true
+        description: "Visible sort option label such as Name (A to Z)"
+    steps:
+      - description: "Snapshot the inventory page before changing sort order"
+        tool: browser_snapshot
+      - description: "Select the requested sort option from the inventory sort dropdown"
+        tool: browser_select_option
+        params:
+          element: "Sort dropdown above the product grid"
+          target: ".product_sort_container"
+          values:
+            - "${params.sort_option}"
+      - description: "Capture the sorted product grid"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The requested sort option is applied"
+        tool: browser_snapshot
+        check: "The sort dropdown shows '${params.sort_option}' and the inventory items remain visible in the updated order."
+
+  - action_id: add_product_to_cart
+    name: "Add Product to Cart"
+    description: "Add a specific product to the cart from the inventory page"
+    parameters:
+      - name: product_name
+        required: true
+        description: "Exact SauceDemo product name"
+    steps:
+      - description: "Snapshot the inventory grid to locate the requested product"
+        tool: browser_snapshot
+      - description: "Click the Add to cart button for the requested product"
+        tool: browser_click
+        params:
+          element: "Add to cart button for ${params.product_name}"
+          target: "xpath=//div[contains(@class,'inventory_item')][.//div[@data-test='inventory-item-name' and normalize-space()='${params.product_name}']]//button[normalize-space()='Add to cart']"
+      - description: "Capture the cart badge after adding the product"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The selected product is added to the cart"
+        tool: browser_snapshot
+        check: "The cart badge is visible and the button for '${params.product_name}' now reads Remove."
+
+  - action_id: add_product_to_cart_from_detail
+    name: "Add Product to Cart from Detail"
+    description: "Open a product details page and add that product to the cart"
+    parameters:
+      - name: product_name
+        required: true
+        description: "Exact SauceDemo product name"
+    steps:
+      - description: "Snapshot the inventory page before opening product details"
+        tool: browser_snapshot
+      - description: "Open the requested product detail page"
+        tool: browser_click
+        params:
+          element: "Product name link for ${params.product_name}"
+          target: "xpath=//div[contains(@class,'inventory_item')][.//div[@data-test='inventory-item-name' and normalize-space()='${params.product_name}']]//a[@data-test='inventory-item-name']"
+      - description: "Snapshot the product detail page"
+        tool: browser_snapshot
+      - description: "Click Add to cart on the product detail page"
+        tool: browser_click
+        params:
+          element: "Add to cart button on the ${params.product_name} detail page"
+          target: "xpath=//div[contains(@class,'inventory_details_desc_container')]//button[normalize-space()='Add to cart']"
+      - description: "Capture the detail page after the add action"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The product detail page reflects the added item"
+        tool: browser_snapshot
+        check: "The detail page for '${params.product_name}' is visible, the button reads Remove, and the cart badge is visible."
+
+  - action_id: remove_product_from_cart
+    name: "Remove Product from Cart"
+    description: "Remove a specific product from the cart page"
+    parameters:
+      - name: product_name
+        required: true
+        description: "Exact SauceDemo product name"
+    steps:
+      - description: "Snapshot the cart page before removing the requested product"
+        tool: browser_snapshot
+      - description: "Click the Remove button for the requested product"
+        tool: browser_click
+        params:
+          element: "Remove button for ${params.product_name} on the cart page"
+          target: "xpath=//div[contains(@class,'cart_item')][.//div[@data-test='inventory-item-name' and normalize-space()='${params.product_name}']]//button[normalize-space()='Remove']"
+      - description: "Capture the cart after removal"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The selected product is no longer listed in the cart"
+        tool: browser_snapshot
+        check: "'${params.product_name}' is no longer visible in the cart item list and the cart badge reflects the updated count."
+
+  - action_id: open_product_detail
+    name: "Open Product Detail"
+    description: "Open the detail page for a product from the inventory grid"
+    parameters:
+      - name: product_name
+        required: true
+        description: "Exact SauceDemo product name"
+    steps:
+      - description: "Snapshot the inventory grid before opening the requested product"
+        tool: browser_snapshot
+      - description: "Click the requested product name to open its detail page"
+        tool: browser_click
+        params:
+          element: "Product name link for ${params.product_name}"
+          target: "xpath=//div[contains(@class,'inventory_item')][.//div[@data-test='inventory-item-name' and normalize-space()='${params.product_name}']]//a[@data-test='inventory-item-name']"
+      - description: "Capture the product detail page"
+        tool: browser_take_screenshot
+    assertions:
+      - description: "The requested product detail page is visible"
+        tool: browser_snapshot
+        check: "The URL contains inventory-item.html, the page shows '${params.product_name}', and an Add to cart or Remove button is visible."

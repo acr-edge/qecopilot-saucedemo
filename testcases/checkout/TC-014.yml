@@ -1,0 +1,33 @@
+test_case:
+  id: TC-014
+  title: "Checkout shows error when required fields are empty"
+  feature: "Checkout"
+  priority: medium
+  persona: standard_user
+  tags: [regression, checkout]
+  test_data:
+    user: users.standard_user
+    product: products.backpack
+    checkout_info: checkout.empty_checkout_info
+  preconditions:
+    - "The standard user can log in successfully"
+  steps:
+    - Login
+    - Add Product to Cart
+    - Proceed to Checkout
+    - Fill Checkout Info
+  step_params:
+    "Login":
+      username: "${testdata.users.standard_user.username}"
+      password: "${testdata.users.standard_user.password}"
+    "Add Product to Cart":
+      product_name: "${testdata.products.backpack.name}"
+    "Fill Checkout Info":
+      first_name: "${testdata.checkout.empty_checkout_info.first_name}"
+      last_name: "${testdata.checkout.empty_checkout_info.last_name}"
+      postal_code: "${testdata.checkout.empty_checkout_info.postal_code}"
+  expected:
+    - "Error message 'Error: First Name is required' is displayed"
+    - "User remains on the checkout step one page (URL is /checkout-step-one.html)"
+    - "Error icon is visible alongside the error message"
+    - "First Name, Last Name, and Postal Code fields are still visible"
