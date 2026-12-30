@@ -1,0 +1,27 @@
+test_case:
+  id: TC-031
+  title: Remove an item directly from inventory
+  feature: cart
+  priority: medium
+  persona: standard_user
+  tags:
+    - cart
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Remove From Inventory
+    - View Cart
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Remove From Inventory:
+      slug: ${testdata.products.backpack.slug}
+  expected:
+    - Your Cart shows an empty cart and a Checkout button.

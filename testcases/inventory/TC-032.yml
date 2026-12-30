@@ -1,0 +1,20 @@
+test_case:
+  id: TC-032
+  title: Close the navigation menu without signing out
+  feature: inventory
+  priority: medium
+  persona: standard_user
+  tags:
+    - inventory
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Close Menu
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+  expected:
+    - Products is visible and the Logout menu item is hidden.

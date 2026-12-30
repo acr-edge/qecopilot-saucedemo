@@ -1,0 +1,30 @@
+test_case:
+  id: TC-029
+  title: Cancel from the checkout overview
+  feature: checkout
+  priority: medium
+  persona: standard_user
+  tags:
+    - checkout
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Start Checkout
+    - Submit Information
+    - Cancel Checkout
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Submit Information:
+      first_name: ${testdata.checkout.valid.first_name}
+      last_name: ${testdata.checkout.valid.last_name}
+      postal_code: ${testdata.checkout.valid.postal_code}
+  expected:
+    - After cancelling the overview the Products page is visible.

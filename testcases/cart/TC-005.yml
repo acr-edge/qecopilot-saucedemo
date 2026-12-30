@@ -1,0 +1,27 @@
+test_case:
+  id: TC-005
+  title: Keep cart contents through refresh and navigation
+  feature: cart
+  priority: medium
+  persona: standard_user
+  tags:
+    - cart
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - View Cart
+    - Refresh Cart
+    - Continue Shopping
+    - Reopen Cart
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+  expected:
+    - Sauce Labs Backpack is in the cart after reloading it and after returning from Products.

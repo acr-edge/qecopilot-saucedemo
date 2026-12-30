@@ -1,0 +1,35 @@
+test_case:
+  id: TC-004
+  title: Buy a backpack and sign out
+  feature: checkout
+  priority: high
+  persona: standard_user
+  tags:
+    - checkout
+    - positive
+    - smoke
+    - e2e
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Start Checkout
+    - Submit Information
+    - Finish Order
+    - Logout
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Submit Information:
+      first_name: ${testdata.checkout.valid.first_name}
+      last_name: ${testdata.checkout.valid.last_name}
+      postal_code: ${testdata.checkout.valid.postal_code}
+  expected:
+    - Checkout Overview lists Sauce Labs Backpack at $29.99.
+    - The confirmation says "Thank you for your order!".
+    - The final page shows the login form after logout.

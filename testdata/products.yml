@@ -1,21 +1,30 @@
-# SauceDemo Product Catalog
-# Referenced as ${testdata.products.<key>.<field>}
-
 backpack:
-  name: "Sauce Labs Backpack"
-  price: "$29.99"
+  name: Sauce Labs Backpack
+  slug: sauce-labs-backpack
+  id: 4
+  price: $29.99
 bike_light:
-  name: "Sauce Labs Bike Light"
-  price: "$9.99"
-bolt_tshirt:
-  name: "Sauce Labs Bolt T-Shirt"
-  price: "$15.99"
-fleece_jacket:
-  name: "Sauce Labs Fleece Jacket"
-  price: "$49.99"
+  name: Sauce Labs Bike Light
+  slug: sauce-labs-bike-light
+  id: 0
+  price: $9.99
+bolt_shirt:
+  name: Sauce Labs Bolt T-Shirt
+  slug: sauce-labs-bolt-t-shirt
+  id: 1
+  price: $15.99
+fleece:
+  name: Sauce Labs Fleece Jacket
+  slug: sauce-labs-fleece-jacket
+  id: 5
+  price: $49.99
 onesie:
-  name: "Sauce Labs Onesie"
-  price: "$7.99"
-red_tshirt:
-  name: "Test.allTheThings() T-Shirt (Red)"
-  price: "$15.99"
+  name: Sauce Labs Onesie
+  slug: sauce-labs-onesie
+  id: 2
+  price: $7.99
+red_shirt:
+  name: Test.allTheThings() T-Shirt (Red)
+  slug: test.allthethings()-t-shirt-(red)
+  id: 3
+  price: $15.99

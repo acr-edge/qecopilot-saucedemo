@@ -1,5 +1,14 @@
 .env
-runs/*
+node_modules/
+runs/*/
 !runs/.gitkeep
 reports/latest/*
+reports/history/*/
 !reports/latest/.gitkeep
+!reports/history/.gitkeep
+.compiled/
+
+.playwright-mcp/
+.env.*
+!.env.example
+*.log

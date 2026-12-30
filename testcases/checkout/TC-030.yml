@@ -1,0 +1,32 @@
+test_case:
+  id: TC-030
+  title: Return home after a completed order
+  feature: checkout
+  priority: medium
+  persona: standard_user
+  tags:
+    - checkout
+    - positive
+    - e2e
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Start Checkout
+    - Submit Information
+    - Finish Order
+    - Back Home
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Submit Information:
+      first_name: ${testdata.checkout.valid.first_name}
+      last_name: ${testdata.checkout.valid.last_name}
+      postal_code: ${testdata.checkout.valid.postal_code}
+  expected:
+    - The final Products page shows an empty cart.

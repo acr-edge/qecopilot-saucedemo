@@ -1,0 +1,25 @@
+test_case:
+  id: TC-033
+  title: Open the information form from the cart
+  feature: checkout
+  priority: medium
+  persona: standard_user
+  tags:
+    - checkout
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Start Checkout
+    - Inspect Information Form
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+  expected:
+    - First Name, Last Name and Zip/Postal Code are visible with Continue and Cancel.

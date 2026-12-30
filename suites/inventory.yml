@@ -1,0 +1,12 @@
+suite:
+  name: inventory
+  description: SauceDemo inventory scenarios
+  on_failure: continue
+  tests:
+    - TC-016
+    - TC-017
+    - TC-018
+    - TC-022
+    - TC-023
+    - TC-025
+    - TC-032

@@ -1,0 +1,32 @@
+test_case:
+  id: TC-028
+  title: Check the total for a two-item order
+  feature: checkout
+  priority: medium
+  persona: standard_user
+  tags:
+    - checkout
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - Add Product
+    - Add Second Product
+    - Start Checkout
+    - Submit Information
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Add Second Product:
+      slug: ${testdata.products.bike_light.slug}
+    Submit Information:
+      first_name: ${testdata.checkout.valid.first_name}
+      last_name: ${testdata.checkout.valid.last_name}
+      postal_code: ${testdata.checkout.valid.postal_code}
+  expected:
+    - The overview contains both products and shows item total $39.98, tax $3.20 and total $43.18.

@@ -1,67 +1,51 @@
 {
   "app": "SauceDemo",
-  "base_url": "https://www.saucedemo.com",
-  "nav": {
-    "structure": "Login page first, then a top header with a hamburger menu on the left, Products title centered in content, and a shopping cart icon with badge on the right.",
-    "sidebar": ["All Items", "About", "Logout", "Reset App State"]
-  },
+  "base_url": "${env.BASE_URL}",
   "pages": {
     "login": {
-      "url": "https://www.saucedemo.com/",
+      "url": "/",
       "elements": {
-        "username_field": { "label": "Username", "selector": "#user-name" },
-        "password_field": { "label": "Password", "selector": "#password" },
-        "login_button": { "label": "Login", "selector": "#login-button" },
-        "error_banner": { "selector": "[data-test='error']", "locked_out_text": "Epic sadface: Sorry, this user has been locked out." }
+        "username": "Username",
+        "password": "Password",
+        "submit": "Login"
       }
     },
     "inventory": {
-      "url": "https://www.saucedemo.com/inventory.html",
+      "url": "/inventory.html",
       "elements": {
-        "heading": "Products",
-        "sort_dropdown": { "selector": ".product_sort_container", "options": ["Name (A to Z)", "Name (Z to A)", "Price (low to high)", "Price (high to low)"] },
-        "cart_icon": { "selector": ".shopping_cart_link", "badge_selector": ".shopping_cart_badge" },
-        "menu_button": { "selector": "#react-burger-menu-btn", "label": "Open Menu" },
-        "product_grid_selector": ".inventory_list",
-        "product_card_selector": ".inventory_item",
-        "product_count": 6
+        "title": "Products",
+        "menu": "Open Menu",
+        "logout": "Logout",
+        "sort": "Sort products"
       }
     },
     "cart": {
-      "url": "https://www.saucedemo.com/cart.html",
+      "url": "/cart.html",
       "elements": {
-        "heading": "Your Cart",
-        "continue_shopping_button": { "label": "Continue Shopping", "selector": "[data-test='continue-shopping']" },
-        "checkout_button": { "label": "Checkout", "selector": "[data-test='checkout']" },
-        "cart_item_selector": ".cart_item"
+        "proceed": "Checkout",
+        "back": "Continue Shopping"
       }
     },
-    "checkout_step_one": {
-      "url": "https://www.saucedemo.com/checkout-step-one.html",
+    "checkout": {
+      "url": "/checkout-step-one.html",
       "elements": {
-        "heading": "Checkout: Your Information",
-        "first_name": { "label": "First Name", "selector": "#first-name" },
-        "last_name": { "label": "Last Name", "selector": "#last-name" },
-        "postal_code": { "label": "Zip/Postal Code", "selector": "#postal-code" },
-        "continue_button": { "label": "Continue", "selector": "[data-test='continue']" },
-        "cancel_button": { "label": "Cancel", "selector": "[data-test='cancel']" }
+        "first": "First Name",
+        "last": "Last Name",
+        "postal": "Zip/Postal Code",
+        "next": "Continue"
       }
     },
-    "checkout_step_two": {
-      "url": "https://www.saucedemo.com/checkout-step-two.html",
+    "overview": {
+      "url": "/checkout-step-two.html",
       "elements": {
-        "heading": "Checkout: Overview",
-        "finish_button": { "label": "Finish", "selector": "[data-test='finish']" },
-        "cancel_button": { "label": "Cancel", "selector": "[data-test='cancel']" },
-        "summary_container": ".summary_info"
+        "finish": "Finish"
       }
     },
-    "checkout_complete": {
-      "url": "https://www.saucedemo.com/checkout-complete.html",
+    "confirmation": {
+      "url": "/checkout-complete.html",
       "elements": {
-        "heading": "Checkout: Complete!",
-        "success_message": "Thank you for your order!",
-        "back_home_button": { "label": "Back Home", "selector": "[data-test='back-to-products']" }
+        "heading": "Thank you for your order!",
+        "back": "Back Home"
       }
     }
   }

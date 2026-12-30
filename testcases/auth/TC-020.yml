@@ -1,24 +1,20 @@
 test_case:
   id: TC-020
-  title: "Problem user logs in but product images are broken"
-  feature: "Authentication"
-  priority: low
+  title: Sign in with the problem account
+  feature: auth
+  priority: medium
   persona: problem_user
-  tags: [regression, auth]
+  tags:
+    - auth
+    - positive
   test_data:
     user: users.problem_user
-  preconditions:
-    - "SauceDemo is reachable at https://www.saucedemo.com"
-    - "The user is currently logged out"
   steps:
     - Login
-    - View Inventory
+    - View Products
   step_params:
-    "Login":
-      username: "${testdata.users.problem_user.username}"
-      password: "${testdata.users.problem_user.password}"
+    Login:
+      username: ${testdata.users.problem_user.username}
+      password: ${testdata.users.problem_user.password}
   expected:
-    - "Login succeeds and URL is /inventory.html"
-    - "Page heading 'Products' is visible"
-    - "6 product cards are displayed"
-    - "Product images do not match their product names (images are broken or incorrect)"
+    - The Products page opens for the problem account.

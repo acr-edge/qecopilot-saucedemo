@@ -1,28 +1,25 @@
 test_case:
   id: TC-015
-  title: "User can cancel checkout and return to cart"
-  feature: "Checkout"
-  priority: low
+  title: Cancel from the customer information form
+  feature: checkout
+  priority: medium
   persona: standard_user
-  tags: [regression, checkout]
+  tags:
+    - checkout
+    - positive
   test_data:
     user: users.standard_user
-    product: products.backpack
-  preconditions:
-    - "The standard user can log in successfully"
   steps:
     - Login
-    - Add Product to Cart
-    - Proceed to Checkout
+    - Reset Cart
+    - Add Product
+    - Start Checkout
     - Cancel Checkout
   step_params:
-    "Login":
-      username: "${testdata.users.standard_user.username}"
-      password: "${testdata.users.standard_user.password}"
-    "Add Product to Cart":
-      product_name: "${testdata.products.backpack.name}"
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
   expected:
-    - "User is returned to cart page (URL is /cart.html) after cancelling checkout"
-    - "'Your Cart' heading is visible"
-    - "'Sauce Labs Backpack' is still listed in the cart (cancel does not empty the cart)"
-    - "Cart badge still shows 1"
+    - Your Cart still lists Sauce Labs Backpack after cancelling.

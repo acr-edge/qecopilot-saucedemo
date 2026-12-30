@@ -1,0 +1,20 @@
+test_case:
+  id: TC-008
+  title: Require a password
+  feature: auth
+  priority: medium
+  persona: empty_password
+  tags:
+    - auth
+    - negative
+  test_data:
+    user: users.empty_password
+  steps:
+    - Login
+    - Check Login Error
+  step_params:
+    Login:
+      username: ${testdata.users.empty_password.username}
+      password: ${testdata.users.empty_password.password}
+  expected:
+    - The login form shows "Password is required".

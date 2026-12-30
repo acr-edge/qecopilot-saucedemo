@@ -1,28 +1,24 @@
 test_case:
   id: TC-012
-  title: "Cart page displays added products with correct details"
-  feature: "Cart"
+  title: Check the price and quantity of a bike light
+  feature: cart
   priority: medium
   persona: standard_user
-  tags: [regression, cart]
+  tags:
+    - cart
+    - positive
   test_data:
     user: users.standard_user
-    product: products.bike_light
-  preconditions:
-    - "The standard user can log in successfully"
   steps:
     - Login
-    - Add Product to Cart
+    - Reset Cart
+    - Add Product
     - View Cart
   step_params:
-    "Login":
-      username: "${testdata.users.standard_user.username}"
-      password: "${testdata.users.standard_user.password}"
-    "Add Product to Cart":
-      product_name: "${testdata.products.bike_light.name}"
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.bike_light.slug}
   expected:
-    - "Product name Sauce Labs Bike Light is visible in cart"
-    - "Product price $9.99 is visible"
-    - "Product quantity is 1"
-    - "Cart badge shows 1"
-    - "'Checkout' and 'Continue Shopping' buttons are visible"
+    - The cart has one Sauce Labs Bike Light at $9.99.

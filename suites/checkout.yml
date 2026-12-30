@@ -1,0 +1,15 @@
+suite:
+  name: checkout
+  description: SauceDemo checkout scenarios
+  on_failure: continue
+  tests:
+    - TC-004
+    - TC-013
+    - TC-014
+    - TC-015
+    - TC-021
+    - TC-024
+    - TC-028
+    - TC-029
+    - TC-030
+    - TC-033

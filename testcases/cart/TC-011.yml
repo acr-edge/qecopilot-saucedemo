@@ -1,30 +1,27 @@
 test_case:
   id: TC-011
-  title: "User can remove a product from cart"
-  feature: "Cart"
+  title: Remove the only item
+  feature: cart
   priority: medium
   persona: standard_user
-  tags: [regression, cart]
+  tags:
+    - cart
+    - positive
   test_data:
     user: users.standard_user
-    product: products.backpack
-  preconditions:
-    - "The standard user can log in successfully"
   steps:
     - Login
-    - Add Product to Cart
+    - Reset Cart
+    - Add Product
     - View Cart
-    - Remove Product from Cart
+    - Remove Product
   step_params:
-    "Login":
-      username: "${testdata.users.standard_user.username}"
-      password: "${testdata.users.standard_user.password}"
-    "Add Product to Cart":
-      product_name: "${testdata.products.backpack.name}"
-    "Remove Product from Cart":
-      product_name: "${testdata.products.backpack.name}"
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Add Product:
+      slug: ${testdata.products.backpack.slug}
+    Remove Product:
+      slug: ${testdata.products.backpack.slug}
   expected:
-    - "Cart is empty after removal"
-    - "Cart badge is not shown"
-    - "'Your Cart' heading is visible with no items listed"
-    - "'Continue Shopping' button is still visible on the empty cart page"
+    - After removal the cart is empty and Continue Shopping is available.

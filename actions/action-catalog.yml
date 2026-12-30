@@ -1,43 +1,66 @@
-# Action Catalog — Auto-generated. DO NOT edit manually.
-# Regenerated: 2026-06-15T07:34:06.464Z
 categories:
   cart:
     file: actions/cart/cart.yml
     actions:
+      - id: reset_cart
+        name: Reset Cart
+      - id: add_product
+        name: Add Product
+      - id: add_second_product
+        name: Add Second Product
       - id: view_cart
         name: View Cart
-      - id: proceed_to_checkout
-        name: Proceed to Checkout
+      - id: refresh_cart
+        name: Refresh Cart
       - id: continue_shopping
         name: Continue Shopping
+      - id: remove_product
+        name: Remove Product
+      - id: remove_from_inventory
+        name: Remove From Inventory
+      - id: reopen_cart
+        name: Reopen Cart
   checkout:
     file: actions/checkout/checkout.yml
     actions:
-      - id: fill_checkout_info
-        name: Fill Checkout Info
-      - id: complete_checkout
-        name: Complete Checkout
+      - id: start_checkout
+        name: Start Checkout
+      - id: inspect_information_form
+        name: Inspect Information Form
+      - id: submit_information
+        name: Submit Information
+      - id: finish_order
+        name: Finish Order
       - id: cancel_checkout
         name: Cancel Checkout
-  common:
+      - id: back_home
+        name: Back Home
+  auth:
     file: actions/common/auth.yml
     actions:
       - id: login
         name: Login
+      - id: check_login_error
+        name: Check Login Error
       - id: logout
         name: Logout
+      - id: close_menu
+        name: Close Menu
+  navigation:
+    file: actions/common/navigation.yml
+    actions:
+      - id: return_to_inventory
+        name: Return To Inventory
   inventory:
     file: actions/inventory/inventory.yml
     actions:
-      - id: view_inventory
-        name: View Inventory
+      - id: view_products
+        name: View Products
       - id: sort_products
         name: Sort Products
-      - id: add_product_to_cart
-        name: Add Product to Cart
-      - id: add_product_to_cart_from_detail
-        name: Add Product to Cart from Detail
-      - id: remove_product_from_cart
-        name: Remove Product from Cart
-      - id: open_product_detail
-        name: Open Product Detail
+      - id: view_product_details
+        name: View Product Details
+      - id: add_from_details
+        name: Add From Details
+      - id: return_to_products
+        name: Return To Products

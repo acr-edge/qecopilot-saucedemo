@@ -1,38 +1,22 @@
 {
   "workflows": [
     {
-      "name": "authentication_workflow",
-      "description": "Log in to SauceDemo and optionally log out using the sidebar.",
-      "statuses": ["Logged Out", "Authenticated", "Locked Out Error"],
-      "transitions": {
-        "Logged Out": ["Authenticated", "Locked Out Error"],
-        "Authenticated": ["Logged Out"]
-      },
+      "name": "Sign out",
       "steps": [
-        { "step": "Login" },
-        { "step": "Logout" }
+        "Open Menu",
+        "Logout",
+        "Check login form"
       ]
     },
     {
-      "name": "purchase_workflow",
-      "description": "Add items to cart and complete checkout in SauceDemo.",
-      "statuses": ["Inventory", "Cart", "Checkout Step One", "Checkout Step Two", "Checkout Complete"],
-      "transitions": {
-        "Inventory": ["Cart"],
-        "Cart": ["Checkout Step One", "Inventory"],
-        "Checkout Step One": ["Checkout Step Two", "Cart"],
-        "Checkout Step Two": ["Checkout Complete", "Cart"]
-      },
+      "name": "Checkout",
       "steps": [
-        { "step": "View Inventory" },
-        { "step": "Add Product to Cart" },
-        { "step": "Add Product to Cart from Detail" },
-        { "step": "View Cart" },
-        { "step": "Proceed to Checkout" },
-        { "step": "Fill Checkout Info" },
-        { "step": "Complete Checkout" },
-        { "step": "Cancel Checkout" },
-        { "step": "Continue Shopping" }
+        "Choose a product",
+        "Open the cart",
+        "Checkout",
+        "Enter shipping details",
+        "Continue",
+        "Finish"
       ]
     }
   ]
