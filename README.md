@@ -1,572 +1,67 @@
-﻿> 🤖 **If you are an AI agent:** Read **`AGENT.md`** first — that is your operating manual.
+# SauceDemo tests for QECopilot
 
----
+Run 33 browser tests against [SauceDemo](https://www.saucedemo.com/) with the [QECopilot CLI](https://qecopilot.com/). This repository contains the complete project, including 25 reusable actions, nine suites and test data for the public demo site.
 
-# qecopilot (🥝 KIWI) — AI-Native Test Automation Framework
+## Run your first suite
 
-> **Declarative YAML test cases. Zero automation scripts. Driven entirely by AI.**
-
-qecopilot (nick name KIWI 🥝) is an open-source test automation framework where you write tests in plain-language YAML and run them three ways: via the **qecopilot CLI**, the **interactive TUI**, or directly through any **AI agent** (GitHub Copilot, Claude, Codex).
-
-No test scripts. No selectors. No boilerplate. Just describe what to test.
-
----
-
-## How It Works
-
-1. You write test cases in YAML — steps, expected outcomes, test data
-2. qecopilot (or your AI agent) reads the YAML and plans execution
-3. The browser is driven through [Playwright MCP](https://github.com/microsoft/playwright-mcp) tools (`browser_navigate`, `browser_click`, etc.)
-4. Screenshots, HTML/JSON reports, and a self-updating knowledge graph are written automatically
-
-```
-YAML Test Cases  →  qecopilot (Planner → Executor → Validator → Reporter)  →  Reports + Evidence
-```
-
----
-
-## Three Ways to Run
-
-Choose the mode that fits your workflow — all three run the same YAML test cases.
-
-### 1 · qecopilot CLI — direct command execution
-
-```bash
-qecopilot run suite smoke
-qecopilot run test TC-001
-qecopilot validate
-```
-
-Best for: **CI/CD pipelines**, automated scripts, quick targeted runs.
-
----
-
-### 2 · qecopilot TUI — interactive terminal
-
-```bash
-qecopilot          # no arguments → launches full-screen TUI
-```
-
-On launch, the animated logo appears:
-
-```
-         ██████╗  ███████╗
-        ██╔═══██╗ ██╔════╝  copilot - 🥝 KIWI
-        ██║   ██║ █████╗    ──────────────────────────
-        ██║▄▄ ██║ ██╔══╝    AI-Native Test Automation
-        ╚██████╔╝ ███████╗  v1.0.2
-         ╚══▀▀═╝  ╚══════╝
-
-    Project  project-name  ·  Suite  smoke  ·  Env  qa
-    Type help to see commands
-```
-
-Full-screen interface with autocomplete, live run progress, command history, and LLM status bar:
-
-```
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │  Run progress and responses appear here                             │
-  ├─────────────────────────────────────────────────────────────────────┤
-  │  qe ›  run suite _                                                  │
-  │  ↑↓ history  ·  tab complete  ·  PgUp/Dn scroll  ·  ctrl+c exit     │
-  ├─────────────────────────────────────────────────────────────────────┤
-  │  1 suite  ·  3 tests               ✔ gpt-4o [work]                 │
-  └─────────────────────────────────────────────────────────────────────┘
-```
-
-Best for: **local development**, exploratory testing, onboarding new team members.
-
----
-
-### 3 · AI Agent Mode — natural language
-
-Use any AI agent that has CLI or MCP access:
-
-```
-# GitHub Copilot CLI
-Run the smoke suite
-
-# Claude, Cursor, or any MCP-capable agent
-Run suite smoke and show me the failures
-```
-
-The agent reads your YAML project, invokes qecopilot (or drives Playwright MCP directly), and streams results back into the conversation.
-
-Best for: **developers who live in their AI agent** and want testing as part of their coding flow.
-
----
-
-## Prerequisites
-
-### System Requirements
-
-| Requirement | Minimum | Recommended |
-|---|---|---|
-| **Node.js** | 22.0.0 | **22.22.3 LTS** |
-| **npm** | 10.0.0 | 10.9.x *(bundled with Node 22)* |
-| **OS** | Windows 10 x64, macOS 12+, Ubuntu 20.04+ | — |
-
-Verify before installing:
-
-```bash
-node --version   # ≥ 22.0.0 required
-npm --version    # ≥ 10.0.0 required
-```
-
-> **Install / upgrade Node.js**
->
-> **macOS / Linux — via nvm:**
-> ```bash
-> nvm install 22.22.3
-> nvm use 22.22.3
-> node --version   # v22.22.3
-> ```
->
-> **Windows — via nvm-windows or Winget:**
-> ```powershell
-> winget install OpenJS.NodeJS.LTS
-> # or download from https://nodejs.org/
-> ```
->
-> **Docker** — see the included `Dockerfile` and `docker-compose.yml`.
-
----
-
-### 1 · Install qecopilot
+Use Node.js 22 or later, a supported browser and a configured QECopilot model. The default browser is Microsoft Edge. Change `execution.browser` in `configs/ai-test-config.yml` if needed.
 
 ```bash
 npm install -g @acr-edge/qecopilot
+qecopilot init my-saucedemo-tests --starter saucedemo
+cd my-saucedemo-tests
+qecopilot validate
 ```
 
-Both `qecopilot`, `qe`, and `kiwi` 🥝 are available after install:
+If you cloned this repository directly, skip `init` and copy `.env.example` to `.env` in the project root. Use `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` on macOS or Linux. The template contains the public SauceDemo accounts. Keep private credentials out of Git.
+
+If you need a local model, start Ollama and run `qe ollama pull gemma4:e2b` followed by `qe ollama use gemma4:e2b`. Skip this step if you already have a working profile.
 
 ```bash
-qecopilot --version
-qe --version        # shorthand
-kiwi --version      # same thing
-```
-
-### 2 · Configure an LLM
-
-qecopilot requires an LLM to plan and validate test cases. The recommended approach is a named global profile — set once, used across all projects.
-
-```bash
-# Add a profile (stored in ~/.qecopilot/config.json)
-qe config profile add work \
-  --provider openai \
-  --model gpt-4o \
-  --api-key sk-...
-
-# Set it as active
-qe config profile use work
-
-# Verify it is reachable
-qe llm status
-```
-
-Supported providers:
-
-| Provider | Flag | Required env var |
-|---|---|---|
-| OpenAI | `--provider openai` | `OPENAI_API_KEY` |
-| Anthropic | `--provider anthropic` | `ANTHROPIC_API_KEY` |
-| Google Gemini | `--provider gemini` | `GEMINI_API_KEY` |
-| Ollama (local) | `--provider ollama` | *(none)* |
-| AWS Bedrock | `--provider bedrock` | `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` |
-| OpenAI-compatible | `--provider openai-compatible` | `--base-url <url>` |
-
-> **CI / CD** — use the `QE_LLM_PROFILE` env var to pass credentials inline without writing a file:
-> ```bash
-> export QE_LLM_PROFILE='{"provider":"openai","model":"gpt-4o","api_key":"sk-..."}'
-> ```
-
-### 3 · Configure Playwright MCP (for AI Agent Mode only)
-
-> **Skip this if you only use CLI or TUI mode** — qecopilot launches Playwright MCP automatically.
-
-#### GitHub Copilot CLI
-
-Create `~/.copilot/mcp-config.json`:
-
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "type": "local",
-      "command": "npx",
-      "args": ["@playwright/mcp@latest", "--browser", "msedge"],
-      "env": {},
-      "tools": ["*"]
-    }
-  }
-}
-```
-
-> **Windows:** Use `msedge` (pre-installed). **macOS/Linux:** Use `"chrome"` instead.
-
-Or add interactively:
-```
-/mcp add
-# Server Name: playwright
-# Server Type: Local (STDIO)
-# Command: npx @playwright/mcp@latest --browser msedge
-```
-
-Verify:
-```
-/mcp show playwright
-```
-
-#### Claude (Claude Code / Claude Desktop)
-
-Add to `.claude/settings.local.json` in your project root:
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["@playwright/mcp@latest", "--browser", "msedge"]
-    }
-  }
-}
-```
-
-#### GitHub Copilot Cloud Agent
-
-No setup needed — Playwright MCP is built in.
-
-#### OpenAI Codex
-
-Configure per your Codex deployment environment.
-
----
-
-## Quick Start
-
-```bash
-# 1. Scaffold a new project from the qecopilot template
-qecopilot init my-app-tests
-cd my-app-tests
-
-# 2. Set up your environment
-cp .env.example .env
-# Edit .env: set BASE_URL and credentials for your app
-
-# 3. Fill in application knowledge (optional but recommended)
-# Edit knowledge/modules.json   — UI elements, button labels, field types
-# Edit knowledge/entities.json  — data models, ID formats
-# Edit knowledge/workflows.json — business workflows
-
-# 4. Write your first test case
-# Copy templates/testcase.yml → testcases/<feature>/TC-001.yml
-
-# 5. Run it
 qecopilot run suite smoke
-# or launch TUI:
-qecopilot
+qecopilot run test TC-003
 ```
 
----
+Smoke checks a locked account, signs out through **Open Menu → Logout**, then buys a backpack and signs out. Repeating TC-003 exercises the cached logout plan. Open `reports/latest/report.html` to see the results. Each run keeps screenshots, execution details and validator output in `runs/<run-id>/`.
 
-## CLI Reference
+## Choose a suite
 
-| Command | Description |
-|---|---|
-| `qecopilot run suite <name>` | Run all test cases in a named suite |
-| `qecopilot run test <id>` | Run a single test case by ID |
-| `qecopilot compile` | Pre-compile all test plans (AOT) — faster, deterministic runs |
-| `qecopilot compile --suite <name>` | Pre-compile a specific suite only |
-| `qecopilot compile --force` | Force recompile even if plans are up to date |
-| `qecopilot runs [--limit <n>]` | List recent runs |
-| `qecopilot validate` | Validate all YAML assets in the project |
-| `qecopilot report latest` | Show path to the latest run report |
-| `qecopilot report show <run-id>` | Show path to a specific run's report |
-| `qecopilot llm status` | Check LLM provider health |
-| `qecopilot mcp status` | Check browser adapter status |
+Run `qecopilot run suite <name>` with a name from the table. Suites overlap. The regression suite includes every case once.
 
-### Global LLM Profile Commands
+| Suite | Tests | Coverage |
+| --- | ---: | --- |
+| smoke | 3 | Locked account, menu logout, complete order |
+| login | 3 | Successful login, locked account, logout |
+| login-negative | 5 | Locked account, missing fields, unknown user, incorrect password |
+| auth | 8 | Login and logout across demo accounts |
+| inventory | 7 | Sorting, product details and the menu |
+| cart | 8 | Product selection, removal and persistence |
+| checkout | 10 | Required fields, cancellation, totals and order confirmation |
+| e2e | 3 | Purchase, cart persistence and return home |
+| regression | 33 | All cases |
 
-| Command | Description |
-|---|---|
-| `qecopilot config profile add <name>` | Add or replace a named LLM profile |
-| `qecopilot config profile list` | List all profiles |
-| `qecopilot config profile use <name>` | Set the active profile |
-| `qecopilot config profile remove <name>` | Remove a profile |
+## Explore the examples
 
-Profiles are stored in `~/.qecopilot/config.json` and shared across all projects.
-
-### TUI Commands (inside `qecopilot` interactive session)
-
-| Command | Description |
-|---|---|
-| `run suite <name>` | Run a suite with live progress |
-| `run test <id>` | Run a single test case |
-| `list suites` | Show all suites |
-| `list tests [<suite>]` | Show test cases |
-| `validate` | Validate YAML assets |
-| `config` | Show current LLM and project config |
-| `help` | Show all available commands |
-| `exit` / Ctrl+C | Exit |
-
-### Exit Codes
-
-| Code | Meaning |
-|---|---|
-| 0 | All tests passed |
-| 1 | One or more tests failed |
-| 2 | Config / YAML validation error |
-| 3 | LLM provider unreachable |
-| 4 | Application under test unreachable |
-
----
-
-## Running with AI Agents (Copilot CLI)
-
-Every new Copilot CLI session requires two setup commands:
-
-```
-/allow-all
-```
-Grants all tool, file, and URL permissions — without this, Copilot prompts for approval on every browser action.
-
-```
-/mcp show playwright
-```
-Verifies the Playwright MCP server is active. You should see `browser_navigate`, `browser_click` etc.
-
-**Recommended flow every session:**
-```
-cd /path/to/my-app-tests
-gh copilot
-
-/allow-all
-/mcp show playwright
-
-Run the smoke suite
+```bash
+qecopilot run test TC-004
+qecopilot run test TC-005
+qecopilot run suite login-negative
+qecopilot compile --suite regression
+qecopilot run suite regression
 ```
 
-> `/allow-all` resets on exit — run it at the start of every new session.
+- [TC-004](testcases/checkout/TC-004.yml) buys a backpack, checks the price and confirmation, then logs out.
+- [TC-005](testcases/cart/TC-005.yml) checks the cart after a refresh and a trip back to the catalog.
+- [TC-028](testcases/checkout/TC-028.yml) checks the subtotal, tax and total for two items.
 
----
+The [smaller project template](https://github.com/acr-edge/qecopilot) uses TC-002 for logout. In this project TC-002 covers a locked account and [TC-003](testcases/auth/TC-003.yml) covers logout.
 
-## Framework Structure
+## Verify the logout snapshots
 
-```
-qecopilot/
-├── AGENT.md                   ← AI agent operating manual (read this first)
-├── README.md
-├── .env                       ← Runtime secrets (gitignored)
-├── .env.example               ← Template — copy to .env
-│
-├── configs/
-│   ├── ai-test-config.yml     ← Global settings (browser, suite, environment, artifacts)
-│   ├── qa.yml                 ← QA environment (base_url, api_url, flags)
-│   ├── uat.yml                ← UAT environment
-│   └── prod.yml               ← Production environment
-│
-├── testcases/                 ← Test case definitions (YAML)
-│   └── <feature>/TC-NNN.yml
-│
-├── actions/                   ← Reusable action libraries (YAML)
-│   ├── action-catalog.yml     ← Master index of all actions
-│   └── common/
-│       ├── auth.yml           ← Login / logout
-│       └── navigation.yml     ← Navigation actions
-│
-├── testdata/
-│   ├── users.yml              ← User personas and credentials
-│   ├── entities.yml           ← Domain entities
-│   └── environments.yml       ← Environment URLs and flags
-│
-├── knowledge/                 ← Application knowledge graph (auto-updated each run)
-│   ├── modules.json           ← UI elements, button labels, field types per module
-│   ├── entities.json          ← Data models, ID formats, field constraints
-│   ├── workflows.json         ← Business workflows and status transitions
-│   ├── api_catalog.json       ← REST API endpoints
-│   └── learning-log.json      ← Cross-run learning history
-│
-├── suites/
-│   └── smoke.yml              ← Test suite definitions
-│
-├── templates/                 ← Blank templates for creating new assets
-│   ├── testcase.yml
-│   ├── action.yml
-│   └── defect.md
-│
-├── pipelines/
-│   └── execution-pipeline.yml
-│
-├── runs/                      ← Auto-generated run evidence (gitignored)
-└── reports/                   ← Quick-access reports (gitignored)
-    ├── latest/
-    └── history/
-```
+TC-003 checks the inventory page before logout and the login form afterward. A line such as `snapshot[Logout] contains button "Login"` searches the last browser snapshot from the named action for that exact, case-sensitive text. A missing snapshot or missing text fails the check. The model evaluates ordinary plain-language expectations, such as the order confirmation in TC-004.
 
----
+## Modify a test
 
-## Configuration Reference
+Start with a case in `testcases/`. Follow its action names through [the catalog](actions/action-catalog.yml) to the action definitions. Product names, accounts and checkout details live in `testdata/`. Cart and checkout cases reset the demo cart before adding items. Run one suite at a time in the same browser profile.
 
-qecopilot reads `configs/ai-test-config.yml` from the project root. The LLM section is not in this file — it comes from your global profile or environment variables (see Prerequisites above).
-
-```yaml
-framework:
-  name: "My Application Test Suite"   # your project name
-  version: "1.0"
-  spec: "AGENT.md"
-
-execution:
-  mode: mcp                        # mcp only (v1)
-  browser: msedge                  # msedge | chrome | firefox | webkit
-  headless: false                  # true for CI, false for local
-  maximize: true
-  timeout_seconds: 30
-  page_load_timeout_seconds: 15
-  retry_failed: 1                  # retry a failed step once before marking FAIL
-  slow_mo_ms: 0                    # ms pause between actions (0 = no delay)
-
-environment:
-  target: qa                       # matches configs/<target>.yml
-  config: configs/qa.yml
-
-suite:
-  name: smoke                      # matches suites/<name>.yml
-  file: suites/smoke.yml
-
-artifacts:
-  base_path: runs/
-  screenshots: true
-  videos: false
-  traces: false
-  screenshot_on_action_boundary: true
-  screenshot_on_failure: true
-
-mcp:
-  snapshot_before_action: true
-  snapshot_after_action: false
-  tool_timeout_seconds: 10
-
-reporting:
-  formats: [json, html]
-  output_path: reports/
-  copy_to_latest: true
-  history_retention_runs: 50
-```
-
-### Environment file (`configs/qa.yml`)
-
-```yaml
-environment:
-  name: qa
-  base_url: "${env.QA_BASE_URL}"
-  api_url: "${env.QA_API_URL}"
-```
-
-> **Single-environment project model:** one qecopilot project maps to one target environment. If you need to run the same automation against UAT, staging, or another environment, scaffold a **separate project folder** for that environment instead of switching envs at runtime. This keeps compiled plans, healing history, reports, and knowledge clean and easy to maintain.
-
----
-
-## Writing Test Cases
-
-Copy `templates/testcase.yml` to `testcases/<feature>/TC-NNN.yml`:
-
-```yaml
-test_case:
-  id: TC-001
-  title: "Create a new record"
-  feature: "Records"
-  priority: high
-  persona: admin
-
-  test_data:
-    user: users.admin1
-
-  steps:
-    - Login as Admin
-    - Navigate to Records
-    - Create Record
-    - Save
-
-  step_params:
-    Create Record:
-      name: "${testdata.entities.record1.name}"
-
-  expected:
-    - "Record is created successfully"
-    - "Record appears in the list"
-```
-
----
-
-## Writing Actions
-
-Copy `templates/action.yml` to `actions/<category>/<name>.yml`:
-
-```yaml
-actions:
-  - action_id: create_record
-    name: "Create Record"
-    description: "Opens the new record form and fills required fields"
-    parameters:
-      - name: name
-        required: true
-    steps:
-      - description: "Click the New button"
-        tool: browser_click
-        params:
-          element: "New Record button"
-      - description: "Type record name"
-        tool: browser_type
-        params:
-          element: "Name input"
-          text: "${params.name}"
-      - description: "Screenshot of filled form"
-        tool: browser_take_screenshot
-```
-
-Register it in `actions/action-catalog.yml`:
-
-```yaml
-actions:
-  - id: create_record
-    file: actions/records/create-record.yml
-```
-
----
-
-## Test Results
-
-**Quick access — `reports/latest/`** (and `reports/history/<run-id>/`):
-
-| File | Contents |
-|---|---|
-| `report.html` | Human-readable pass/fail summary with screenshots |
-| `report.json` | Machine-readable run summary |
-
-**Full evidence — `runs/<run-id>/`**:
-
-| Path | Contents |
-|---|---|
-| `artifacts/screenshots/` | Step screenshots named `<TC-ID>-<tool>-<step>.png` |
-| `context/` | Resolved environment, test data, and execution plan used for the run |
-| `defects/BUG-NNN.md` | Auto-generated defect report per failure |
-| `ai-reasoning/` | Agent decision logs (planner, executor, validator, reporter) |
-| `execution.log` | One-line-per-step audit log of every MCP tool call |
-| `knowledge-updates.json` | UI element discoveries made during this run |
-
----
-
-## Supported AI Agents
-
-| Agent | Playwright MCP | Notes |
-|---|---|---|
-| qecopilot CLI / TUI | ✅ Auto-launched | No MCP setup needed — qecopilot manages it |
-| GitHub Copilot CLI | ✅ Manual config | See Prerequisites above |
-| GitHub Copilot Cloud Agent | ✅ Built-in | No setup needed |
-| Claude Code / Claude Desktop | ✅ Via settings.local.json | See Prerequisites above |
-| OpenAI Codex | ✅ Via deployment config | Configure per environment |
-
----
-
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+This project sets `execution.planning: yaml` so the runtime expands the authored browser calls locally. The model checks expected outcomes against the evidence. When adding an action, supply each tool's required parameters. To try AI planning instead, remove the `planning` setting. Run `qecopilot validate` after changes and check the new plan with `qecopilot compile --suite smoke`.

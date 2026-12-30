@@ -1,0 +1,13 @@
+suite:
+  name: cart
+  description: SauceDemo cart scenarios
+  on_failure: continue
+  tests:
+    - TC-005
+    - TC-010
+    - TC-011
+    - TC-012
+    - TC-019
+    - TC-026
+    - TC-027
+    - TC-031

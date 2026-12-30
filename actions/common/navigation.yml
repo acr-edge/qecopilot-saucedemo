@@ -1,0 +1,10 @@
+actions:
+  - action_id: return_to_inventory
+    name: Return To Inventory
+    steps:
+      - description: Open the product catalog
+        tool: browser_navigate
+        params:
+          url: ${env.BASE_URL}/inventory.html
+      - description: Read the Products page
+        tool: browser_snapshot

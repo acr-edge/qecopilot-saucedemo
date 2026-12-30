@@ -1,0 +1,20 @@
+test_case:
+  id: TC-006
+  title: Reject an unknown user
+  feature: auth
+  priority: medium
+  persona: invalid_user
+  tags:
+    - auth
+    - negative
+  test_data:
+    user: users.invalid_user
+  steps:
+    - Login
+    - Check Login Error
+  step_params:
+    Login:
+      username: ${testdata.users.invalid_user.username}
+      password: ${testdata.users.invalid_user.password}
+  expected:
+    - The login form shows "Username and password do not match any user in this service".

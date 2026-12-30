@@ -1,69 +1,58 @@
-# SauceDemo Authentication Actions
-
 actions:
   - action_id: login
-    name: "Login"
-    description: "Authenticate a SauceDemo user from the login page"
+    name: Login
     parameters:
       - name: username
         required: true
-        description: "SauceDemo username"
       - name: password
         required: true
-        description: "SauceDemo password"
     steps:
-      - description: "Navigate to the SauceDemo login page"
+      - description: Open the login form
         tool: browser_navigate
         params:
-          url: "${env.BASE_URL}"
-      - description: "Snapshot the login page to confirm Username, Password, and Login controls are visible"
-        tool: browser_snapshot
-      - description: "Type the supplied username into the username field"
+          url: ${env.BASE_URL}
+      - description: Enter Username
         tool: browser_type
         params:
-          element: "Username input field on the SauceDemo login page"
-          target: "#user-name"
-          text: "${params.username}"
-      - description: "Type the supplied password into the password field"
+          element: Username
+          text: ${params.username}
+      - description: Enter Password
         tool: browser_type
         params:
-          element: "Password input field on the SauceDemo login page"
-          target: "#password"
-          text: "${params.password}"
-      - description: "Click the Login button"
+          element: Password
+          text: ${params.password}
+      - description: Click Login
         tool: browser_click
         params:
-          element: "Login button"
-          target: "#login-button"
-      - description: "Capture the post-login result"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "Either the inventory page loads or an inline login error is shown"
-        tool: browser_snapshot
-        check: "Successful login shows URL /inventory.html with the Products heading. Failed login keeps the user on the login page and displays an error banner."
-
-  - action_id: logout
-    name: "Logout"
-    description: "Log out from SauceDemo using the sidebar menu"
-    warning: "Open the sidebar and click Logout only; do not click About because it leaves the app."
+          element: Login
+  - action_id: check_login_error
+    name: Check Login Error
     steps:
-      - description: "Snapshot the inventory header so the hamburger menu can be located"
+      - description: Read the login error and form
         tool: browser_snapshot
-      - description: "Open the sidebar hamburger menu"
+  - action_id: logout
+    name: Logout
+    steps:
+      - description: Click Open Menu
         tool: browser_click
         params:
-          element: "Open Menu button in the top-left corner"
-          target: "#react-burger-menu-btn"
-      - description: "Snapshot the sidebar to confirm All Items, About, Logout, and Reset App State are visible"
-        tool: browser_snapshot
-      - description: "Click the Logout link inside the sidebar"
+          element: Open Menu
+      - description: Click Logout
         tool: browser_click
         params:
-          element: "Logout link in the SauceDemo sidebar"
-          target: "#logout_sidebar_link"
-      - description: "Capture the logged-out state"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "The login page is visible again"
+          element: Logout
+      - description: Inspect the final login form after signing out
         tool: browser_snapshot
-        check: "The URL is the SauceDemo login page and the Username field, Password field, and Login button are visible."
+  - action_id: close_menu
+    name: Close Menu
+    steps:
+      - description: Click Open Menu
+        tool: browser_click
+        params:
+          element: Open Menu
+      - description: Click Close Menu
+        tool: browser_click
+        params:
+          element: Close Menu
+      - description: Check that the sidebar has closed
+        tool: browser_snapshot

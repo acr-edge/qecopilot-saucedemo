@@ -1,0 +1,8 @@
+suite:
+  name: e2e
+  description: Checkout, persistence and return home
+  on_failure: continue
+  tests:
+    - TC-004
+    - TC-005
+    - TC-030

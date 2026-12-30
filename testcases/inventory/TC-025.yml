@@ -1,0 +1,23 @@
+test_case:
+  id: TC-025
+  title: Return to the catalog from a product
+  feature: inventory
+  priority: medium
+  persona: standard_user
+  tags:
+    - inventory
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - View Product Details
+    - Return To Products
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    View Product Details:
+      id: ${testdata.products.bike_light.id}
+  expected:
+    - The final Products page shows the Sort products control and the six products.

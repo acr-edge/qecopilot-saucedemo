@@ -1,0 +1,10 @@
+suite:
+  name: login-negative
+  description: Login validation and rejected credentials
+  on_failure: continue
+  tests:
+    - TC-002
+    - TC-006
+    - TC-007
+    - TC-008
+    - TC-009

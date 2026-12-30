@@ -1,0 +1,25 @@
+test_case:
+  id: TC-026
+  title: Add a product from its detail page
+  feature: cart
+  priority: medium
+  persona: standard_user
+  tags:
+    - cart
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Reset Cart
+    - View Product Details
+    - Add From Details
+    - View Cart
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    View Product Details:
+      id: ${testdata.products.backpack.id}
+  expected:
+    - The cart lists Sauce Labs Backpack for $29.99.

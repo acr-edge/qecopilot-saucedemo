@@ -1,0 +1,24 @@
+test_case:
+  id: TC-023
+  title: Sort by Price (high to low)
+  feature: inventory
+  priority: medium
+  persona: standard_user
+  tags:
+    - inventory
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Sort Products
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Sort Products:
+      option: ${testdata.sort_options.hilo.label}
+  expected:
+    - >-
+      The selected sort is Price (high to low). Sauce Labs Fleece Jacket is first and Sauce Labs Onesie is
+      last.

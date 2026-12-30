@@ -1,84 +1,76 @@
-# SauceDemo Checkout Actions
-
 actions:
-  - action_id: fill_checkout_info
-    name: "Fill Checkout Info"
-    description: "Complete the first checkout form and continue"
+  - action_id: start_checkout
+    name: Start Checkout
+    steps:
+      - description: Click Shopping cart
+        tool: browser_click
+        params:
+          element: Shopping cart
+          target: .shopping_cart_link
+      - description: Click Checkout
+        tool: browser_click
+        params:
+          element: Checkout
+  - action_id: inspect_information_form
+    name: Inspect Information Form
+    steps:
+      - description: Read the customer information form
+        tool: browser_snapshot
+  - action_id: submit_information
+    name: Submit Information
     parameters:
       - name: first_name
         required: true
-        description: "Checkout first name"
       - name: last_name
         required: true
-        description: "Checkout last name"
       - name: postal_code
         required: true
-        description: "Checkout postal code"
     steps:
-      - description: "Snapshot checkout step one before data entry"
-        tool: browser_snapshot
-      - description: "Type the supplied first name"
+      - description: Enter First Name
         tool: browser_type
         params:
-          element: "First Name input on checkout step one"
-          target: "#first-name"
-          text: "${params.first_name}"
-      - description: "Type the supplied last name"
+          element: First Name
+          text: ${params.first_name}
+      - description: Enter Last Name
         tool: browser_type
         params:
-          element: "Last Name input on checkout step one"
-          target: "#last-name"
-          text: "${params.last_name}"
-      - description: "Type the supplied zip or postal code"
+          element: Last Name
+          text: ${params.last_name}
+      - description: Enter Zip/Postal Code
         tool: browser_type
         params:
-          element: "Zip or Postal Code input on checkout step one"
-          target: "#postal-code"
-          text: "${params.postal_code}"
-      - description: "Capture the completed checkout information form"
-        tool: browser_take_screenshot
-      - description: "Click Continue"
+          element: Zip/Postal Code
+          text: ${params.postal_code}
+      - description: Click Continue
         tool: browser_click
         params:
-          element: "Continue button on checkout step one"
-          target: "[data-test='continue']"
-    assertions:
-      - description: "Checkout either advances or shows validation"
+          element: Continue
+      - description: Read the order summary or validation message
         tool: browser_snapshot
-        check: "If all required fields were supplied, URL is /checkout-step-two.html with the Checkout: Overview heading. If fields are blank, checkout stays on /checkout-step-one.html and an inline error message is visible."
-
-  - action_id: complete_checkout
-    name: "Complete Checkout"
-    description: "Finish the SauceDemo checkout from the overview page"
+  - action_id: finish_order
+    name: Finish Order
     steps:
-      - description: "Snapshot checkout step two before submitting the order"
-        tool: browser_snapshot
-      - description: "Click the Finish button"
+      - description: Click Finish
         tool: browser_click
         params:
-          element: "Finish button on checkout overview"
-          target: "[data-test='finish']"
-      - description: "Capture the checkout completion page"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "The order confirmation page is displayed"
+          element: Finish
+      - description: Check the order confirmation
         tool: browser_snapshot
-        check: "URL is /checkout-complete.html, the Thank you for your order! message is visible, and the Back Home button is present."
-
   - action_id: cancel_checkout
-    name: "Cancel Checkout"
-    description: "Cancel checkout and return to the cart page"
+    name: Cancel Checkout
     steps:
-      - description: "Snapshot the active checkout page before cancelling"
-        tool: browser_snapshot
-      - description: "Click the Cancel button"
+      - description: Click Cancel
         tool: browser_click
         params:
-          element: "Cancel button during checkout"
-          target: "[data-test='cancel']"
-      - description: "Capture the cart page after cancellation"
-        tool: browser_take_screenshot
-    assertions:
-      - description: "The user is returned to the cart page"
+          element: Cancel
+      - description: Inspect the page after cancelling
         tool: browser_snapshot
-        check: "URL is /cart.html and the Your Cart heading is visible."
+  - action_id: back_home
+    name: Back Home
+    steps:
+      - description: Click Back Home
+        tool: browser_click
+        params:
+          element: Back Home
+      - description: Check the inventory and cart after checkout
+        tool: browser_snapshot

@@ -1,0 +1,8 @@
+suite:
+  name: login
+  description: Sign in, reject a locked account and sign out
+  on_failure: continue
+  tests:
+    - TC-001
+    - TC-002
+    - TC-003

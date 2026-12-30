@@ -1,0 +1,24 @@
+test_case:
+  id: TC-016
+  title: Sort by Name (A to Z)
+  feature: inventory
+  priority: medium
+  persona: standard_user
+  tags:
+    - inventory
+    - positive
+  test_data:
+    user: users.standard_user
+  steps:
+    - Login
+    - Sort Products
+  step_params:
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    Sort Products:
+      option: ${testdata.sort_options.az.label}
+  expected:
+    - >-
+      The selected sort is Name (A to Z). Sauce Labs Backpack is first and Test.allTheThings() T-Shirt (Red)
+      is last.

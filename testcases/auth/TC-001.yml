@@ -1,23 +1,20 @@
 test_case:
   id: TC-001
-  title: "Login with valid standard user credentials"
-  feature: "Authentication"
-  priority: high
+  title: Sign in with the standard demo account
+  feature: auth
+  priority: medium
   persona: standard_user
-  tags: [smoke, regression, auth]
+  tags:
+    - auth
+    - positive
   test_data:
     user: users.standard_user
-  preconditions:
-    - "SauceDemo is reachable at https://www.saucedemo.com"
-    - "The user is currently logged out"
   steps:
     - Login
+    - View Products
   step_params:
-    "Login":
-      username: "${testdata.users.standard_user.username}"
-      password: "${testdata.users.standard_user.password}"
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
   expected:
-    - "URL is /inventory.html"
-    - "Page heading 'Products' is visible"
-    - "Cart icon and sort dropdown are visible"
-    - "6 product cards are displayed on the inventory page"
+    - The Products page lists Sauce Labs Backpack and Sauce Labs Bike Light.

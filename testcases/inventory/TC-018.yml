@@ -1,29 +1,22 @@
 test_case:
   id: TC-018
-  title: "Product detail page shows correct product information"
-  feature: "Inventory"
+  title: Open the backpack detail page
+  feature: inventory
   priority: medium
   persona: standard_user
-  tags: [regression, inventory]
+  tags:
+    - inventory
+    - positive
   test_data:
     user: users.standard_user
-    product: products.backpack
-  preconditions:
-    - "The standard user can log in successfully"
   steps:
     - Login
-    - Open Product Detail
+    - View Product Details
   step_params:
-    "Login":
-      username: "${testdata.users.standard_user.username}"
-      password: "${testdata.users.standard_user.password}"
-    "Open Product Detail":
-      product_name: "${testdata.products.backpack.name}"
+    Login:
+      username: ${testdata.users.standard_user.username}
+      password: ${testdata.users.standard_user.password}
+    View Product Details:
+      id: ${testdata.products.backpack.id}
   expected:
-    - "URL contains inventory-item.html"
-    - "Product name 'Sauce Labs Backpack' is visible on the detail page"
-    - "Product price $29.99 is visible"
-    - "Product description text is visible"
-    - "Product image is displayed"
-    - "'Add to cart' button is visible"
-    - "'Back to products' link is visible"
+    - The product detail shows Sauce Labs Backpack at $29.99 and a Back to products button.

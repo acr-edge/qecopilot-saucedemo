@@ -1,6 +1,6 @@
 suite:
   name: regression
-  description: "Full SauceDemo regression coverage"
+  description: All independent SauceDemo scenarios
   on_failure: continue
   tests:
     - TC-001
@@ -24,3 +24,15 @@ suite:
     - TC-019
     - TC-020
     - TC-021
+    - TC-022
+    - TC-023
+    - TC-024
+    - TC-025
+    - TC-026
+    - TC-027
+    - TC-028
+    - TC-029
+    - TC-030
+    - TC-031
+    - TC-032
+    - TC-033
