@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+- Added a guided smoke run, checkout YAML and snapshot examples to the README.
 - Added 33 SauceDemo cases, 25 reusable actions and nine suites.
 - Added public demo configuration, local YAML planning and step-specific logout checks.
 
